@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 20 14% 98%;
+    --foreground: 220 8.9% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 8.9% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 8.9% 15%;
+
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 220 14.3% 95.9%;
+    --secondary-foreground: 220 8.9% 15%;
+
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 220 8.9% 46.1%;
+
+    --accent: 220 14.3% 95.9%;
+    --accent-foreground: 220 8.9% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 25 95% 53%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 98%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 98%;
+
+    --info: 221 83% 53%;
+    --info-foreground: 0 0% 98%;
+
+    /* App-specific gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(25 95% 53%), hsl(45 93% 58%));
+    --gradient-secondary: linear-gradient(135deg, hsl(142 76% 36%), hsl(158 64% 52%));
+    --gradient-accent: linear-gradient(135deg, hsl(221 83% 53%), hsl(262 83% 58%));
+    --gradient-surface: linear-gradient(135deg, hsl(20 14% 98%), hsl(60 9% 98%));
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* 58mm Thermal Receipt Styling */
+@media print {
+  .receipt-58mm {
+    width: 58mm !important;
+    max-width: 58mm !important;
+    margin: 0 !important;
+    padding: 2mm !important;
+    font-family: 'Courier New', monospace !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+    color: black !important;
+    background: white !important;
+  }
+  
+  .receipt-58mm * {
+    color: black !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  
+  .receipt-58mm .receipt-header {
+    text-align: center !important;
+    margin-bottom: 2mm !important;
+    font-weight: bold !important;
+  }
+  
+  .receipt-58mm .receipt-item {
+    display: flex !important;
+    justify-content: space-between !important;
+    margin-bottom: 1mm !important;
+    font-size: 10px !important;
+  }
+  
+  .receipt-58mm .receipt-divider {
+    border-top: 1px dashed black !important;
+    margin: 2mm 0 !important;
+  }
+  
+  .receipt-58mm .receipt-total {
+    font-weight: bold !important;
+    font-size: 14px !important;
+    text-align: right !important;
+    margin-top: 2mm !important;
+  }
+  
+  .receipt-58mm .receipt-footer {
+    text-align: center !important;
+    margin-top: 4mm !important;
+    font-size: 10px !important;
+  }
+  
+  /* Hide everything else when printing receipt */
+  body.printing-receipt * {
+    visibility: hidden !important;
+  }
+  
+  body.printing-receipt .receipt-58mm,
+  body.printing-receipt .receipt-58mm * {
+    visibility: visible !important;
+  }
+  
+  body.printing-receipt .receipt-58mm {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+  }
+}
